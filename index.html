@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cafe Elj — 엘제이 카페</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+
+    body {
+      font-family: 'Georgia', serif;
+      background: #fdf6ee;
+      color: #3b2a1a;
+    }
+
+    /* ── NAV ── */
+    nav {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 1.2rem 3rem;
+      background: #3b2a1a;
+      position: sticky;
+      top: 0;
+      z-index: 100;
+    }
+    nav .logo {
+      font-size: 1.5rem;
+      color: #f5deb3;
+      letter-spacing: 2px;
+      font-weight: bold;
+    }
+    nav ul {
+      list-style: none;
+      display: flex;
+      gap: 2rem;
+    }
+    nav ul a {
+      color: #f5deb3;
+      text-decoration: none;
+      font-size: 0.95rem;
+      letter-spacing: 1px;
+      transition: color 0.2s;
+    }
+    nav ul a:hover { color: #fff; }
+
+    /* ── HERO ── */
+    .hero {
+      min-height: 90vh;
+      background: linear-gradient(135deg, #2c1a0e 0%, #6b3e26 60%, #a0622a 100%);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      text-align: center;
+      padding: 2rem;
+      position: relative;
+      overflow: hidden;
+    }
+    .hero::before {
+      content: '';
+      position: absolute;
+      inset: 0;
+      background: url("data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Ccircle cx='30' cy='30' r='1.5' fill='%23ffffff08'/%3E%3C/svg%3E") repeat;
+    }
+    .hero h1 {
+      font-size: clamp(2.5rem, 8vw, 5rem);
+      color: #f5deb3;
+      letter-spacing: 6px;
+      margin-bottom: 1rem;
+      position: relative;
+    }
+    .hero p {
+      font-size: 1.2rem;
+      color: #ddb88a;
+      margin-bottom: 2.5rem;
+      position: relative;
+    }
+    .hero .cta {
+      background: #f5deb3;
+      color: #3b2a1a;
+      padding: 0.85rem 2.5rem;
+      border: none;
+      border-radius: 2rem;
+      font-size: 1rem;
+      cursor: pointer;
+      letter-spacing: 1px;
+      font-family: inherit;
+      transition: background 0.2s, transform 0.2s;
+      text-decoration: none;
+      position: relative;
+    }
+    .hero .cta:hover { background: #fff; transform: translateY(-2px); }
+
+    /* ── SECTION TITLE ── */
+    .section-title {
+      text-align: center;
+      padding: 3rem 1rem 1rem;
+      font-size: 1.8rem;
+      letter-spacing: 3px;
+      color: #6b3e26;
+    }
+    .divider {
+      width: 60px;
+      height: 3px;
+      background: #a0622a;
+      margin: 0.5rem auto 2rem;
+      border-radius: 2px;
+    }
+
+    /* ── MENU ── */
+    .menu {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 1.5rem;
+      max-width: 1000px;
+      margin: 0 auto 4rem;
+      padding: 0 2rem;
+    }
+    .menu-card {
+      background: #fff;
+      border-radius: 12px;
+      padding: 2rem 1.5rem;
+      text-align: center;
+      box-shadow: 0 4px 16px rgba(0,0,0,0.07);
+      transition: transform 0.2s, box-shadow 0.2s;
+    }
+    .menu-card:hover { transform: translateY(-4px); box-shadow: 0 8px 24px rgba(0,0,0,0.12); }
+    .menu-card .icon { font-size: 2.5rem; margin-bottom: 0.8rem; }
+    .menu-card h3 { font-size: 1.1rem; margin-bottom: 0.4rem; color: #3b2a1a; }
+    .menu-card p { font-size: 0.85rem; color: #888; margin-bottom: 0.8rem; }
+    .menu-card .price { font-size: 1rem; font-weight: bold; color: #a0622a; }
+
+    /* ── ABOUT ── */
+    .about {
+      background: #3b2a1a;
+      color: #f5deb3;
+      padding: 4rem 2rem;
+      text-align: center;
+    }
+    .about h2 { font-size: 1.8rem; letter-spacing: 3px; margin-bottom: 1rem; }
+    .about p { max-width: 600px; margin: 0 auto; line-height: 1.9; color: #ddb88a; font-size: 1rem; }
+
+    /* ── HOURS ── */
+    .hours {
+      max-width: 480px;
+      margin: 0 auto 4rem;
+      padding: 0 2rem;
+    }
+    .hours table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 1rem;
+    }
+    .hours td {
+      padding: 0.7rem 1rem;
+      border-bottom: 1px solid #e8d8c4;
+      font-size: 0.95rem;
+    }
+    .hours td:last-child { text-align: right; color: #a0622a; font-weight: bold; }
+
+    /* ── FOOTER ── */
+    footer {
+      background: #2c1a0e;
+      color: #7a5c40;
+      text-align: center;
+      padding: 1.5rem;
+      font-size: 0.85rem;
+      letter-spacing: 1px;
+    }
+  </style>
+</head>
+<body>
+
+  <nav>
+    <span class="logo">☕ CAFE ELJ</span>
+    <ul>
+      <li><a href="#menu">메뉴</a></li>
+      <li><a href="#about">소개</a></li>
+      <li><a href="#hours">영업시간</a></li>
+    </ul>
+  </nav>
+
+  <section class="hero">
+    <h1>CAFE ELJ</h1>
+    <p>한 잔의 여유, 특별한 순간</p>
+    <a href="#menu" class="cta">메뉴 보기</a>
+  </section>
+
+  <h2 id="menu" class="section-title">SIGNATURE MENU</h2>
+  <div class="divider"></div>
+
+  <div class="menu">
+    <div class="menu-card">
+      <div class="icon">☕</div>
+      <h3>시그니처 아메리카노</h3>
+      <p>깊고 풍부한 에스프레소 블렌드</p>
+      <span class="price">₩ 4,500</span>
+    </div>
+    <div class="menu-card">
+      <div class="icon">🥛</div>
+      <h3>카페 라떼</h3>
+      <p>부드러운 우유와 에스프레소의 조화</p>
+      <span class="price">₩ 5,500</span>
+    </div>
+    <div class="menu-card">
+      <div class="icon">🍵</div>
+      <h3>말차 라떼</h3>
+      <p>진한 말차와 우유의 부드러운 만남</p>
+      <span class="price">₩ 6,000</span>
+    </div>
+    <div class="menu-card">
+      <div class="icon">🧁</div>
+      <h3>크림 브륄레</h3>
+      <p>당일 직접 구운 디저트</p>
+      <span class="price">₩ 7,000</span>
+    </div>
+  </div>
+
+  <section id="about" class="about">
+    <h2>OUR STORY</h2>
+    <div class="divider" style="background:#ddb88a"></div>
+    <p>
+      카페 엘제이는 2024년, 따뜻한 한 잔의 커피로 일상에 작은 위로를 전하고자 문을 열었습니다.<br><br>
+      엄선된 원두와 정성스러운 로스팅으로, 매일 새롭게 추출하는 커피를 선사합니다.
+      이곳에서의 시간이 여러분에게 특별한 쉼이 되기를 바랍니다.
+    </p>
+  </section>
+
+  <h2 id="hours" class="section-title">HOURS</h2>
+  <div class="divider"></div>
+
+  <div class="hours">
+    <table>
+      <tr><td>월 — 금</td><td>08:00 – 21:00</td></tr>
+      <tr><td>토요일</td><td>09:00 – 22:00</td></tr>
+      <tr><td>일요일</td><td>10:00 – 20:00</td></tr>
+      <tr><td>공휴일</td><td>10:00 – 18:00</td></tr>
+    </table>
+  </div>
+
+  <footer>
+    © 2024 Cafe Elj · 서울특별시 강남구 테헤란로 123 · 02-1234-5678
+  </footer>
+
+</body>
+</html>
